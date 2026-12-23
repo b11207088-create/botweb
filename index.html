@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灶腳 蒜香烏龍豆干 | 中壢新明夜市 403B</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC, Noto Serif TC, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- 載入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#B91C1C',
+                            crimson: '#DC2626',
+                            darkRed: '#7F1D1D',
+                            gold: '#F59E0B',
+                            lightGold: '#FCD34D',
+                            wood: '#1C1411',
+                            woodLight: '#2A1F1A',
+                            cream: '#FDF8F0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂平滑滾動與捲軸樣式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #1C1411;
+            color: #FDF8F0;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* 古早味印章裝飾效果 */
+        .stamp-badge {
+            border: 2px solid #F59E0B;
+            box-shadow: inset 0 0 0 2px #B91C1C, inset 0 0 0 3px #F59E0B;
+        }
+        /* 隱藏捲軸但保留滾動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-brand-wood pb-24 md:pb-0">
+
+    <!-- 1. 頂部導覽列與多語系切換器 -->
+    <header class="sticky top-0 z-40 bg-brand-wood/95 backdrop-blur-md border-b border-brand-gold/20 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 品牌 Logo 與名稱 -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-brand-red border-2 border-brand-gold flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <span class="font-serif font-black text-brand-lightGold text-lg leading-none">灶</span>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-lg sm:text-xl text-brand-lightGold tracking-wider leading-tight" data-i18n="brandName">
+                        灶腳 蒜香烏龍豆干
+                    </h1>
+                    <p class="text-[11px] text-amber-200/80 tracking-widest" data-i18n="stallBadgeShort">
+                        中壢新明夜市 403B 攤
+                    </p>
+                </div>
+            </a>
+
+            <!-- 多語系切換器 -->
+            <div class="flex items-center bg-brand-woodLight p-1 rounded-full border border-brand-gold/30" role="group" aria-label="Language Switcher">
+                <button onclick="setLanguage('zh')" id="btn-zh" class="lang-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-brand-red text-white shadow">
+                    繁中
+                </button>
+                <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-amber-100/80 hover:text-white">
+                    English
+                </button>
+                <button onclick="setLanguage('vi')" id="btn-vi" class="lang-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-amber-100/80 hover:text-white">
+                    Tiếng Việt
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero 首頁橫幅 -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-b from-brand-darkRed via-brand-red to-brand-wood pt-12 pb-16 sm:py-24 px-4 border-b border-brand-gold/20">
+        <!-- 背景裝飾光暈 -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-gold/20 blur-[100px] rounded-full pointer-events-none"></div>
+        
+        <div class="relative max-w-4xl mx-auto text-center">
+            <!-- 攤位標籤 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-wood/70 border border-brand-gold/60 text-brand-lightGold text-sm font-semibold mb-6 shadow-md">
+                <i class="fa-solid fa-location-dot text-brand-gold animate-bounce"></i>
+                <span data-i18n="heroStall">中壢新明夜市 403B 攤位</span>
+            </div>
+
+            <!-- 主標題 -->
+            <h2 class="font-serif font-black text-4xl sm:text-6xl text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] tracking-wider mb-4" data-i18n="brandName">
+                灶腳 蒜香烏龍豆干
+            </h2>
+
+            <!-- 標語 -->
+            <div class="flex items-center justify-center gap-3 sm:gap-5 mb-8">
+                <span class="h-[1px] w-8 sm:w-16 bg-brand-gold/60"></span>
+                <p class="font-serif text-lg sm:text-2xl text-brand-lightGold font-semibold tracking-widest" data-i18n="heroSlogan">
+                    遵循古法・香傳千里
+                </p>
+                <span class="h-[1px] w-8 sm:w-16 bg-brand-gold/60"></span>
+            </div>
+
+            <p class="text-amber-50/90 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="heroDesc">
+                嚴選烏龍茶香與獨門蒜香滷汁慢火入味，搭配在地新鮮時蔬與經典滷味配料，是您逛中壢新明夜市不可錯過的排隊古早味！
+            </p>
+
+            <!-- 行動呼籲按鈕 (CTA) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://www.google.com/maps/search/?api=1&query=320桃園市中壢區新明路+中壢觀光夜市" target="_blank" rel="noopener noreferrer" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-gold hover:bg-brand-lightGold text-brand-wood font-black text-base sm:text-lg shadow-[0_8px_20px_rgba(245,158,11,0.35)] transition-all transform hover:-translate-y-0.5 active:scale-95">
+                    <i class="fa-solid fa-diamond-turn-right text-xl"></i>
+                    <span data-i18n="ctaNavigate">Google 地圖一鍵導航</span>
+                </a>
+                <a href="#menu" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-wood/80 hover:bg-brand-wood text-white border-2 border-brand-gold/70 font-bold text-base sm:text-lg shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95">
+                    <i class="fa-solid fa-utensils text-brand-gold"></i>
+                    <span data-i18n="ctaMenu">查看三語菜單</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 營業時間與店家資訊區塊 -->
+    <section id="info" class="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+        <div class="text-center mb-10">
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-brand-lightGold mb-2" data-i18n="infoTitle">
+                營業時間與攤位資訊
+            </h3>
+            <p class="text-amber-200/70 text-sm" data-i18n="infoSubtitle">
+                歡迎蒞臨品嚐，可先透過 Google 地圖規劃路線
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- 左側：營業資訊卡片 -->
+            <div class="lg:col-span-5 bg-brand-woodLight border border-brand-gold/30 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+                <div>
+                    <!-- 營業狀態動態標籤 -->
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-gold/15">
+                        <span class="text-amber-200/80 font-medium text-sm" data-i18n="statusLabel">目前狀態</span>
+                        <span id="open-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="open-status-text">營業中・歡迎光臨</span>
+                        </span>
+                    </div>
+
+                    <!-- 營業時間 -->
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-red/30 border border-brand-gold/30 flex items-center justify-center shrink-0 text-brand-gold">
+                            <i class="fa-regular fa-clock text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-lightGold text-base mb-1" data-i18n="hoursLabel">營業時間</h4>
+                            <p class="text-white text-lg font-bold tracking-wide">17:00 - 23:30</p>
+                            <p class="text-amber-200/70 text-xs mt-1" data-i18n="hoursNote">
+                                每日營業（實際公休與售完時間依現場公告為主）
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 店家地址 -->
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-red/30 border border-brand-gold/30 flex items-center justify-center shrink-0 text-brand-gold">
+                            <i class="fa-solid fa-map-location-dot text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-lightGold text-base mb-1" data-i18n="addressLabel">攤位地址</h4>
+                            <p class="text-white font-medium leading-relaxed" data-i18n="addressValue">
+                                320桃園市中壢區新明路<br>（中壢觀光夜市 403B 攤）
+                            </p>
+                            <button onclick="copyAddress()" class="mt-2 inline-flex items-center gap-1.5 text-xs text-brand-gold hover:text-brand-lightGold underline underline-offset-4 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span data-i18n="copyAddressBtn">複製地址</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google 商店與導航按鈕 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-brand-gold/15">
+                    <a href="https://www.google.com/maps/search/?api=1&query=320桃園市中壢區新明路+中壢觀光夜市" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-red hover:bg-brand-crimson text-white font-bold text-sm transition-colors shadow">
+                        <i class="fa-solid fa-store"></i>
+                        <span data-i18n="btnGoogleStore">Google 商店 / 評價</span>
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=320桃園市中壢區新明路+中壢觀光夜市" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-gold hover:bg-brand-lightGold text-brand-wood font-bold text-sm transition-colors shadow">
+                        <i class="fa-solid fa-route"></i>
+                        <span data-i18n="btnStartNav">立即導航前往</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 右側：互動式 Google 地圖區塊 -->
+            <div class="lg:col-span-7 bg-brand-woodLight border border-brand-gold/30 rounded-3xl overflow-hidden shadow-xl min-h-[320px] flex flex-col">
+                <div class="bg-brand-wood/90 px-5 py-3 flex items-center justify-between border-b border-brand-gold/20">
+                    <div class="flex items-center gap-2 text-sm text-brand-lightGold font-medium">
+                        <i class="fa-solid fa-location-crosshairs text-brand-gold"></i>
+                        <span>320 桃園市中壢區新明路 (403B)</span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=320桃園市中壢區新明路+中壢觀光夜市" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-200 hover:text-white transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i><span data-i18n="openFullMap">開啟大地圖</span>
+                    </a>
+                </div>
+                <div class="flex-1 w-full relative bg-stone-800">
+                    <iframe 
+                        title="中壢新明夜市 Google 地圖"
+                        class="w-full h-full min-h-[280px] border-0 grayscale-[20%] contrast-110"
+                        loading="lazy" 
+                        allowfullscreen 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://maps.google.com/maps?q=320桃園市中壢區新明路%20中壢觀光夜市&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 三語點餐菜單（中文 / English / Tiếng Việt） -->
+    <section id="menu" class="max-w-6xl mx-auto px-4 py-12 sm:py-16 border-t border-brand-gold/20">
+        <div class="text-center mb-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-red/40 border border-brand-gold/40 text-brand-lightGold text-xs font-bold tracking-widest uppercase mb-3" data-i18n="menuBadge">
+                Trilingual Menu
+            </span>
+            <h3 class="font-serif font-black text-3xl sm:text-4xl text-brand-lightGold mb-3" data-i18n="menuTitle">
+                精選三語點餐菜單
+            </h3>
+            <p class="text-amber-100/80 text-sm sm:text-base max-w-xl mx-auto" data-i18n="menuSubtitle">
+                點擊「加入」即可建立您的專屬點餐單，結帳時直接出示給老闆看最方便！
+            </p>
+        </div>
+
+        <!-- 菜單分類區塊（由 JS 動態渲染） -->
+        <div id="menu-container" class="space-y-12">
+            <!-- JS 會將「人氣綜合類」、「經典單點」、「鮮蔬配料」渲染於此 -->
+        </div>
+
+        <!-- 辣度與加蒜偏好設定 -->
+        <div class="mt-12 bg-brand-woodLight border border-brand-gold/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <h4 class="font-serif font-bold text-xl text-brand-lightGold mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-pepper-hot text-brand-crimson"></i>
+                <span data-i18n="prefTitle">口味客製化偏好</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 辣度選擇 -->
+                <div>
+                    <p class="text-sm text-amber-200/80 font-medium mb-3" data-i18n="spiceLabel">選擇辣度 Spice Level / Độ cay</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="spice-options">
+                        <!-- JS 動態產生 -->
+                    </div>
+                </div>
+                <!-- 蒜味選擇 -->
+                <div>
+                    <p class="text-sm text-amber-200/80 font-medium mb-3" data-i18n="garlicLabel">蒜香調整 Garlic / Tỏi</p>
+                    <div class="grid grid-cols-2 gap-2" id="garlic-options">
+                        <!-- JS 動態產生 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 頁尾 (Footer) -->
+    <footer class="bg-[#120C0A] border-t border-brand-gold/20 py-10 px-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <h5 class="font-serif font-bold text-xl text-brand-lightGold mb-1" data-i18n="brandName">灶腳 蒜香烏龍豆干</h5>
+                <p class="text-amber-200/60 text-sm" data-i18n="footerAddress">320桃園市中壢區新明路（中壢觀光夜市 403B 攤）</p>
+                <p class="text-amber-200/40 text-xs mt-2">© 2026 灶腳 蒜香烏龍豆干. All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium">
+                <a href="#top" class="text-amber-200/80 hover:text-brand-gold transition-colors" data-i18n="navTop">回到頂端</a>
+                <a href="#info" class="text-amber-200/80 hover:text-brand-gold transition-colors" data-i18n="navInfo">營業時間</a>
+                <a href="#menu" class="text-amber-200/80 hover:text-brand-gold transition-colors" data-i18n="navMenu">三語菜單</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=320桃園市中壢區新明路+中壢觀光夜市" target="_blank" rel="noopener noreferrer" class="text-brand-gold hover:text-brand-lightGold transition-colors">
+                    <i class="fa-solid fa-location-dot mr-1"></i>Google Maps
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 浮動點餐籃按鈕 (右下角 / 手機版底部置中) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-40 transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <button onclick="openOrderModal()" class="w-full md:w-auto flex items-center justify-between gap-6 px-6 py-4 rounded-2xl bg-gradient-to-r from-brand-red to-brand-crimson text-white border-2 border-brand-gold shadow-[0_10px_30px_rgba(0,0,0,0.6)] hover:brightness-110 active:scale-95 transition-all">
+            <div class="flex items-center gap-3">
+                <span class="relative flex items-center justify-center w-9 h-9 rounded-full bg-brand-gold text-brand-wood font-black text-base" id="cart-count-badge">0</span>
+                <div class="text-left">
+                    <p class="font-bold text-sm sm:text-base leading-tight" data-i18n="showOrderBtn">顯示點餐單（給老闆看）</p>
+                    <p class="text-[11px] text-amber-100/90" id="cart-preview-total">NT$ 0</p>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-brand-lightGold"></i>
+        </button>
+    </div>
+
+    <!-- 「給老闆看」大字體中/英/越對照點餐卡 Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-cream text-brand-wood w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border-4 border-brand-gold">
+            <!-- Modal Header -->
+            <div class="bg-brand-red text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-serif font-black text-xl tracking-wider">灶腳 蒜香烏龍豆干</h3>
+                    <p class="text-xs text-amber-100" data-i18n="modalSubtitle">點餐確認卡 • Order Card for Boss</p>
+                </div>
+                <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+                <!-- 口味偏好大字顯示 -->
+                <div class="bg-amber-100 border-2 border-brand-gold rounded-2xl p-4 flex flex-wrap gap-3 items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-brand-darkRed uppercase block">辣度 / Spice / Cay</span>
+                        <span id="modal-spice-text" class="text-lg font-black text-brand-wood">不辣 (No Spice)</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-brand-darkRed uppercase block">蒜香 / Garlic / Tỏi</span>
+                        <span id="modal-garlic-text" class="text-lg font-black text-brand-wood">要加蒜 (With Garlic)</span>
+                    </div>
+                </div>
+
+                <!-- 已選品項清單 -->
+                <div id="modal-items-list" class="divide-y divide-stone-300">
+                    <!-- JS 動態插入 -->
+                </div>
+
+                <!-- 總計 -->
+                <div class="bg-stone-900 text-brand-lightGold rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-amber-200/80">預估總金額 / Est. Total</p>
+                        <p class="text-[11px] text-amber-200/60" data-i18n="priceNote">※ 鮮蔬配料依現場夾取或秤重計價</p>
+                    </div>
+                    <p id="modal-total-price" class="font-black text-2xl">NT$ 0</p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-stone-100 border-t border-stone-200 flex items-center gap-3 shrink-0">
+                <button onclick="clearCart()" class="px-4 py-3 rounded-xl bg-stone-300 hover:bg-stone-400 text-stone-800 font-bold text-sm transition-colors">
+                    <i class="fa-solid fa-trash-can mr-1"></i><span data-i18n="clearBtn">清空</span>
+                </button>
+                <button onclick="closeOrderModal()" class="flex-1 py-3 rounded-xl bg-brand-red hover:bg-brand-crimson text-white font-bold text-sm transition-colors shadow">
+                    <span data-i18n="continueBtn">繼續點餐 / 關閉</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 複製成功提示 Toast (取代 alert) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-emerald-600 text-white px-5 py-2.5 rounded-full shadow-xl font-bold text-sm flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">已複製地址！</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 多語系字典 (繁體中文 / English / Tiếng Việt)
+        // ==========================================
+        const i18n = {
+            zh: {
+                brandName: "灶腳 蒜香烏龍豆干",
+                stallBadgeShort: "中壢新明夜市 403B 攤",
+                heroStall: "中壢新明夜市 403B 攤位",
+                heroSlogan: "遵循古法・香傳千里",
+                heroDesc: "嚴選烏龍茶香與獨門蒜香滷汁慢火入味，搭配在地新鮮時蔬與經典滷味配料，是您逛中壢新明夜市不可錯過的排隊古早味！",
+                ctaNavigate: "Google 地圖一鍵導航",
+                ctaMenu: "查看三語菜單",
+                infoTitle: "營業時間與攤位資訊",
+                infoSubtitle: "歡迎蒞臨品嚐，可先透過 Google 地圖規劃路線",
+                statusLabel: "目前狀態",
+                statusOpen: "營業中・歡迎光臨",
+                statusClosed: "休息中・17:00 開攤",
+                hoursLabel: "營業時間",
+                hoursNote: "每日營業（實際公休與售完時間依現場公告為主）",
+                addressLabel: "攤位地址",
+                addressValue: "320桃園市中壢區新明路<br>（中壢觀光夜市 403B 攤）",
+                copyAddressBtn: "複製地址",
+                copiedMsg: "已複製攤位地址！",
+                btnGoogleStore: "Google 商店 / 評價",
+                btnStartNav: "立即導航前往",
+                openFullMap: "開啟大地圖",
+                menuBadge: "中 / 英 / 越 對照",
+                menuTitle: "精選三語點餐菜單",
+                menuSubtitle: "點擊「加入」即可建立您的專屬點餐單，結帳時直接出示給老闆看最方便！",
+                addToCart: "加入",
+                marketPrice: "時價 / 現場計價",
+                prefTitle: "口味客製化偏好",
+                spiceLabel: "選擇辣度",
+                garlicLabel: "蒜香調整",
+                showOrderBtn: "顯示點餐單（給老闆看）",
+                modalSubtitle: "請直接出示此畫面給老闆看",
+                priceNote: "※ 鮮蔬配料依現場夾取或秤重計價",
+                clearBtn: "清空",
+                continueBtn: "繼續點餐 / 關閉",
+                footerAddress: "320桃園市中壢區新明路（中壢觀光夜市 403B 攤）",
+                navTop: "回到頂端",
+                navInfo: "營業時間",
+                navMenu: "三語菜單"
+            },
+            en: {
+                brandName: "Zaojiao Garlic Oolong Tofu",
+                stallBadgeShort: "Zhongli Night Market · Stall 403B",
+                heroStall: "Zhongli Xinming Night Market · Stall 403B",
+                heroSlogan: "Traditional Recipe · Legendary Aroma",
+                heroDesc: "Slow-braised in our signature oolong tea and rich garlic broth, paired with fresh local veggies and classic night market bites.",
+                ctaNavigate: "Navigate with Google Maps",
+                ctaMenu: "View Trilingual Menu",
+                infoTitle: "Opening Hours & Location",
+                infoSubtitle: "Come visit us! Plan your route easily via Google Maps.",
+                statusLabel: "Current Status",
+                statusOpen: "Open Now · Welcome!",
+                statusClosed: "Closed · Opens at 17:00",
+                hoursLabel: "Opening Hours",
+                hoursNote: "Open Daily (subject to on-site announcements & sell-out)",
+                addressLabel: "Stall Address",
+                addressValue: "Xinming Rd, Zhongli District, Taoyuan City 320<br>(Zhongli Tourist Night Market, Stall 403B)",
+                copyAddressBtn: "Copy Address",
+                copiedMsg: "Address copied to clipboard!",
+                btnGoogleStore: "Google Store / Reviews",
+                btnStartNav: "Start Navigation",
+                openFullMap: "Open Full Map",
+                menuBadge: "Trilingual Menu",
+                menuTitle: "Our Signature Menu",
+                menuSubtitle: "Tap 'Add' to build your order list, then show the big-text order card to the boss!",
+                addToCart: "Add",
+                marketPrice: "Seasonal / On-site",
+                prefTitle: "Taste Customization",
+                spiceLabel: "Spice Level",
+                garlicLabel: "Garlic Option",
+                showOrderBtn: "Show Order Card (To Boss)",
+                modalSubtitle: "Please show this screen to the staff",
+                priceNote: "※ Veggies are priced based on on-site selection",
+                clearBtn: "Clear",
+                continueBtn: "Back / Close",
+                footerAddress: "Xinming Rd, Zhongli District, Taoyuan City 320 (Stall 403B)",
+                navTop: "Back to Top",
+                navInfo: "Hours & Map",
+                navMenu: "Menu"
+            },
+            vi: {
+                brandName: "Đậu Phụ Khô Ô Long Sốt Tỏi Zaojiao",
+                stallBadgeShort: "Chợ đêm Trung Lịch · Quầy 403B",
+                heroStall: "Chợ đêm Xinming Trung Lịch · Quầy 403B",
+                heroSlogan: "Công thức cổ truyền · Hương thơm lan tỏa",
+                heroDesc: "Đậu phụ om chậm trong nước sốt trà Ô Long và tỏi thơm lừng theo công thức truyền thống, ăn kèm rau củ tươi ngon hấp dẫn.",
+                ctaNavigate: "Chỉ đường bằng Google Maps",
+                ctaMenu: "Xem thực đơn 3 ngôn ngữ",
+                infoTitle: "Giờ mở cửa & Vị trí quầy",
+                infoSubtitle: "Rất hân hạnh được đón tiếp! Dễ dàng tìm đường bằng Google Maps.",
+                statusLabel: "Trạng thái hiện tại",
+                statusOpen: "Đang mở cửa · Kính mời quý khách!",
+                statusClosed: "Đang nghỉ · Mở cửa lúc 17:00",
+                hoursLabel: "Giờ mở cửa",
+                hoursNote: "Mở cửa hàng ngày (có thể thay đổi theo thông báo tại quầy)",
+                addressLabel: "Địa chỉ quầy",
+                addressValue: "Đường Xinming, Khu Trung Lịch, TP Đào Viên 320<br>(Chợ đêm du lịch Trung Lịch, Quầy 403B)",
+                copyAddressBtn: "Sao chép địa chỉ",
+                copiedMsg: "Đã sao chép địa chỉ!",
+                btnGoogleStore: "Cửa hàng Google / Đánh giá",
+                btnStartNav: "Bắt đầu chỉ đường",
+                openFullMap: "Mở bản đồ lớn",
+                menuBadge: "Thực đơn 3 ngôn ngữ",
+                menuTitle: "Thực Đơn Đặc Sắc",
+                menuSubtitle: "Nhấn 'Thêm' để tạo danh sách món, sau đó đưa màn hình này cho chủ quán xem!",
+                addToCart: "Thêm",
+                marketPrice: "Giá tại quầy",
+                prefTitle: "Tùy chỉnh khẩu vị",
+                spiceLabel: "Chọn độ cay",
+                garlicLabel: "Tùy chọn tỏi",
+                showOrderBtn: "Hiển thị phiếu gọi món (Cho chủ quán)",
+                modalSubtitle: "Vui lòng đưa màn hình này cho chủ quán xem",
+                priceNote: "※ Rau củ được tính giá theo thực tế tại quầy",
+                clearBtn: "Xóa hết",
+                continueBtn: "Tiếp tục chọn / Đóng",
+                footerAddress: "Đường Xinming, Trung Lịch, Đào Viên 320 (Quầy 403B)",
+                navTop: "Lên đầu trang",
+                navInfo: "Giờ mở cửa",
+                navMenu: "Thực đơn"
+            }
+        };
+
+        // ==========================================
+        // 2. 菜單資料結構
+        // ==========================================
+        const menuCategories = [
+            {
+                id: "combos",
+                icon: "fa-fire",
+                title: { zh: "人氣綜合類", en: "Combo Sets", vi: "Combo Đặc Biệt" },
+                items: [
+                    {
+                        id: "large-combo",
+                        price: 150,
+                        tag: { zh: "招牌必點", en: "Best Seller", vi: "Bán chạy nhất" },
+                        name: { zh: "大綜合", en: "Large Combo", vi: "Thập cẩm lớn" },
+                        desc: { zh: "多人分享首選，滿滿招牌豆干與精選滷味一次滿足", en: "Great for sharing! A generous assortment of our signature braised bites.", vi: "Phù hợp cho nhiều người, đầy đủ các món ngon đặc trưng." }
+                    },
+                    {
+                        id: "small-combo",
+                        price: 80,
+                        tag: { zh: "個人獨享", en: "Solo Pick", vi: "Phần cá nhân" },
+                        name: { zh: "小綜合", en: "Small Combo", vi: "Thập cẩm nhỏ" },
+                        desc: { zh: "一人逛夜市剛剛好，豐富口感輕鬆品嚐", en: "Perfect portion for one person to enjoy while strolling the night market.", vi: "Phần ăn vừa vặn cho một người khi dạo chợ đêm." }
+                    }
+                ]
+            },
+            {
+                id: "signatures",
+                icon: "fa-award",
+                title: { zh: "經典單點", en: "Signature Items", vi: "Món Lẻ Đặc Trưng" },
+                items: [
+                    {
+                        id: "veg-tripe",
+                        price: 85,
+                        name: { zh: "蒜香素肚", en: "Garlic Vegetarian Tripe", vi: "Dạ dày chay sốt tỏi" },
+                        desc: { zh: "Q彈有嚼勁，吸飽濃郁蒜香烏龍滷汁", en: "Chewy texture fully soaked in rich garlic oolong sauce.", vi: "Dai giòn sần sật, thấm đẫm nước sốt tỏi Ô Long." }
+                    },
+                    {
+                        id: "oolong-tofu",
+                        price: 80,
+                        tag: { zh: "鎮店招牌", en: "Signature", vi: "Món tủ" },
+                        name: { zh: "蒜香烏龍豆干", en: "Garlic Oolong Dried Tofu", vi: "Đậu phụ khô Ô Long sốt tỏi" },
+                        desc: { zh: "茶香淡雅、蒜香撲鼻，咬下多汁的經典美味", en: "Subtle tea aroma with bold garlic flavor, juicy inside.", vi: "Hương trà thanh nhẹ kết hợp vị tỏi thơm đậm đà." }
+                    },
+                    {
+                        id: "bean-curd",
+                        price: 80,
+                        name: { zh: "蒜香豆皮", en: "Garlic Bean Curd Sheet", vi: "Váng đậu sốt tỏi" },
+                        desc: { zh: "層層豆香吸附滷汁，滑嫩順口", en: "Silky layered bean curd sheets absorbing every drop of broth.", vi: "Từng lớp váng đậu mềm mịn thấm đều gia vị." }
+                    },
+                    {
+                        id: "hundred-tofu",
+                        price: 80,
+                        name: { zh: "蒜香百頁", en: "Garlic Hundred-Layer Tofu", vi: "Đậu phụ Bách Diệp sốt tỏi" },
+                        desc: { zh: "綿密軟嫩，老少咸宜的夜市人氣品項", en: "Soft, pillowy texture loved by all ages.", vi: "Mềm mịn, béo ngậy, rất được yêu thích." }
+                    },
+                    {
+                        id: "rice-blood",
+                        price: 80,
+                        name: { zh: "蒜香米血", en: "Garlic Rice Blood Cake", vi: "Huyết nếp sốt tỏi" },
+                        desc: { zh: "軟糯紮實不黏牙，越嚼越香", en: "Tender yet firm glutinous rice cake bursting with garlic flavor.", vi: "Dẻo thơm đậm đà, càng ăn càng cuốn." }
+                    }
+                ]
+            },
+            {
+                id: "veggies",
+                icon: "fa-leaf",
+                title: { zh: "鮮蔬配料", en: "Fresh Veggies & Add-ons", vi: "Rau Củ Tươi Ngon" },
+                items: [
+                    {
+                        id: "king-oyster",
+                        price: null,
+                        name: { zh: "蒜香杏鮑菇", en: "Garlic King Oyster Mushroom", vi: "Nấm đùi gà sốt tỏi" },
+                        desc: { zh: "鮮甜多汁、脆嫩爽口", en: "Juicy, meaty, and naturally sweet mushrooms.", vi: "Nấm giòn ngọt tự nhiên, mọng nước." }
+                    },
+                    {
+                        id: "wood-ear",
+                        price: null,
+                        name: { zh: "蒜香小木耳", en: "Garlic Wood Ear Mushroom", vi: "Mộc nhĩ sốt tỏi" },
+                        desc: { zh: "清脆爽口，解膩好選擇", en: "Crisp and refreshing, a great palate cleanser.", vi: "Giòn sần sật, ăn rất mát và chống ngán." }
+                    },
+                    {
+                        id: "broccoli",
+                        price: null,
+                        name: { zh: "蒜香花椰菜", en: "Garlic Broccoli", vi: "Bông cải xanh sốt tỏi" },
+                        desc: { zh: "翠綠鮮甜，吸附蒜香超對味", en: "Fresh green broccoli coated in fragrant garlic sauce.", vi: "Bông cải xanh tươi mát thấm sốt tỏi thơm." }
+                    }
+                ]
+            }
+        ];
+
+        const spiceChoices = [
+            { id: "none", zh: "不辣", en: "No Spice", vi: "Không cay" },
+            { id: "mild", zh: "小辣", en: "Mild", vi: "Cay ít" },
+            { id: "medium", zh: "中辣", en: "Medium", vi: "Cay vừa" },
+            { id: "hot", zh: "大辣", en: "Hot", vi: "Cay nhiều" }
+        ];
+
+        const garlicChoices = [
+            { id: "yes", zh: "要加蒜", en: "With Garlic", vi: "Có tỏi" },
+            { id: "no", zh: "不要蒜", en: "No Garlic", vi: "Không tỏi" }
+        ];
+
+        // 應用程式狀態
+        let currentLang = 'zh';
+        let cart = {}; // { itemId: quantity }
+        let selectedSpice = 'none';
+        let selectedGarlic = 'yes';
+
+        // ==========================================
+        // 3. 初始化與語言切換邏輯
+        // ==========================================
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // 更新切換按鈕樣式
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-red', 'text-white', 'shadow', 'font-bold');
+                btn.classList.add('text-amber-100/80', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`btn-${lang}`);
+            activeBtn.classList.add('bg-brand-red', 'text-white', 'shadow', 'font-bold');
+            activeBtn.classList.remove('text-amber-100/80', 'font-medium');
+
+            // 更新所有標記 data-i18n 的靜態文字
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+
+            // 更新營業狀態文字
+            updateOpenStatus();
+            // 重新渲染菜單與偏好按鈕
+            renderMenu();
+            renderPreferences();
+            updateCartUI();
+        }
+
+        // 根據台灣時間判斷是否營業中 (17:00 - 23:30)
+        function updateOpenStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const min = now.getMinutes();
+            const timeVal = hour * 60 + min;
+            const isOpen = timeVal >= 17 * 60 && timeVal <= 23 * 60 + 30;
+
+            const badge = document.getElementById('open-status-badge');
+            const textEl = document.getElementById('open-status-text');
+            if (isOpen) {
+                badge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+                textEl.textContent = i18n[currentLang].statusOpen;
+            } else {
+                badge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+                textEl.textContent = i18n[currentLang].statusClosed;
+            }
+        }
+
+        // 渲染三語菜單
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+
+            menuCategories.forEach(cat => {
+                const section = document.createElement('div');
+                
+                // 分類標題
+                const headerHTML = `
+                    <div class="flex items-center gap-3 mb-5 pb-2 border-b border-brand-gold/30">
+                        <div class="w-9 h-9 rounded-xl bg-brand-red border border-brand-gold/60 flex items-center justify-center text-brand-lightGold shadow">
+                            <i class="fa-solid ${cat.icon}"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-2xl text-white">
+                            ${cat.title[currentLang]}
+                            <span class="text-sm font-sans font-normal text-amber-200/70 ml-2">
+                                ${currentLang === 'zh' ? cat.title.en : cat.title.zh}
+                            </span>
+                        </h4>
+                    </div>
+                `;
+
+                // 菜色卡片網格
+                const grid = document.createElement('div');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4";
+
+                cat.items.forEach(item => {
+                    const qty = cart[item.id] || 0;
+                    const priceText = item.price ? `NT$ ${item.price}` : i18n[currentLang].marketPrice;
+                    const tagHTML = item.tag 
+                        ? `<span class="inline-block px-2 py-0.5 rounded bg-brand-gold text-brand-wood text-[11px] font-black mb-2">${item.tag[currentLang]}</span>` 
+                        : '';
+
+                    const card = document.createElement('div');
+                    card.className = `relative bg-brand-woodLight border ${qty > 0 ? 'border-brand-gold ring-1 ring-brand-gold/50' : 'border-brand-gold/25'} rounded-2xl p-5 flex flex-col justify-between hover:border-brand-gold/60 transition-all shadow-lg`;
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex-1">
+                                    ${tagHTML}
+                                    <h5 class="font-bold text-lg text-white leading-snug">${item.name[currentLang]}</h5>
+                                    <p class="text-xs text-amber-200/70 mt-0.5">
+                                        ${currentLang === 'zh' ? `${item.name.en} · ${item.name.vi}` : item.name.zh}
+                                    </p>
+                                </div>
+                                <span class="font-black text-brand-lightGold ${item.price ? 'text-xl' : 'text-xs text-right max-w-[80px]'} shrink-0">
+                                    ${priceText}
+                                </span>
+                            </div>
+                            <p class="text-sm text-amber-50/75 mt-3 leading-relaxed">${item.desc[currentLang]}</p>
+                        </div>
+
+                        <div class="mt-5 pt-3 border-t border-brand-gold/10 flex items-center justify-end">
+                            ${qty === 0 ? `
+                                <button onclick="changeQty('${item.id}', 1)" class="w-full py-2.5 rounded-xl bg-brand-red/80 hover:bg-brand-red border border-brand-gold/40 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors active:scale-95">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>${i18n[currentLang].addToCart}</span>
+                                </button>
+                            ` : `
+                                <div class="w-full flex items-center justify-between bg-brand-wood rounded-xl p-1 border border-brand-gold/50">
+                                    <button onclick="changeQty('${item.id}', -1)" class="w-9 h-9 rounded-lg bg-brand-red/40 hover:bg-brand-red text-white flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-minus text-sm"></i>
+                                    </button>
+                                    <span class="font-black text-lg text-brand-lightGold px-4">${qty}</span>
+                                    <button onclick="changeQty('${item.id}', 1)" class="w-9 h-9 rounded-lg bg-brand-gold hover:bg-brand-lightGold text-brand-wood flex items-center justify-center transition-colors">
+                                        <i class="fa-solid fa-plus text-sm"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                section.innerHTML = headerHTML;
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+        }
+
+        // 渲染辣度與蒜香選擇按鈕
+        function renderPreferences() {
+            const spiceContainer = document.getElementById('spice-options');
+            spiceContainer.innerHTML = spiceChoices.map(opt => `
+                <button onclick="selectSpice('${opt.id}')" class="py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold transition-all ${selectedSpice === opt.id ? 'bg-brand-crimson border-brand-gold text-white shadow' : 'bg-brand-wood border-brand-gold/25 text-amber-100/80 hover:border-brand-gold/60'}">
+                    ${opt[currentLang]}
+                </button>
+            `).join('');
+
+            const garlicContainer = document.getElementById('garlic-options');
+            garlicContainer.innerHTML = garlicChoices.map(opt => `
+                <button onclick="selectGarlic('${opt.id}')" class="py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold transition-all ${selectedGarlic === opt.id ? 'bg-brand-gold border-brand-lightGold text-brand-wood shadow' : 'bg-brand-wood border-brand-gold/25 text-amber-100/80 hover:border-brand-gold/60'}">
+                    ${opt[currentLang]}
+                </button>
+            `).join('');
+        }
+
+        function selectSpice(id) {
+            selectedSpice = id;
+            renderPreferences();
+        }
+
+        function selectGarlic(id) {
+            selectedGarlic = id;
+            renderPreferences();
+        }
+
+        // ==========================================
+        // 4. 點餐籃與「給老闆看」Modal 邏輯
+        // ==========================================
+        function findItemById(id) {
+            for (const cat of menuCategories) {
+                const found = cat.items.find(i => i.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function changeQty(itemId, delta) {
+            const newQty = (cart[itemId] || 0) + delta;
+            if (newQty <= 0) {
+                delete cart[itemId];
+            } else {
+                cart[itemId] = newQty;
+            }
+            renderMenu();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            for (const [id, qty] of Object.entries(cart)) {
+                totalCount += qty;
+                const item = findItemById(id);
+                if (item && item.price) {
+                    totalPrice += item.price * qty;
+                }
+            }
+
+            const bar = document.getElementById('floating-cart-bar');
+            document.getElementById('cart-count-badge').textContent = totalCount;
+            document.getElementById('cart-preview-total').textContent = `NT$ ${totalPrice}${totalCount > 0 ? '+' : ''}`;
+
+            if (totalCount > 0) {
+                bar.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            } else {
+                bar.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function openOrderModal() {
+            const modal = document.getElementById('order-modal');
+            const listEl = document.getElementById('modal-items-list');
+            
+            // 顯示辣度與蒜味（永遠附帶中文方便老闆看）
+            const spiceObj = spiceChoices.find(s => s.id === selectedSpice);
+            const garlicObj = garlicChoices.find(g => g.id === selectedGarlic);
+            document.getElementById('modal-spice-text').textContent = `${spiceObj.zh} (${spiceObj.en} / ${spiceObj.vi})`;
+            document.getElementById('modal-garlic-text').textContent = `${garlicObj.zh} (${garlicObj.en} / ${garlicObj.vi})`;
+
+            let totalPrice = 0;
+            listEl.innerHTML = '';
+
+            Object.entries(cart).forEach(([id, qty]) => {
+                const item = findItemById(id);
+                if (!item) return;
+                const subtotal = item.price ? item.price * qty : null;
+                if (subtotal) totalPrice += subtotal;
+
+                const row = document.createElement('div');
+                row.className = "py-3 flex items-center justify-between gap-3";
+                row.innerHTML = `
+                    <div>
+                        <p class="font-black text-xl text-brand-wood leading-tight">${item.name.zh}</p>
+                        <p class="text-xs text-stone-600 mt-0.5">${item.name.en} · ${item.name.vi}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-brand-red text-white font-black text-base">× ${qty}</span>
+                        <p class="text-xs font-bold text-stone-700 mt-1">${subtotal ? `NT$ ${subtotal}` : i18n[currentLang].marketPrice}</p>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            document.getElementById('modal-total-price').textContent = `NT$ ${totalPrice}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function clearCart() {
+            cart = {};
+            closeOrderModal();
+            renderMenu();
+            updateCartUI();
+        }
+
+        // 複製地址（使用相容 iFrame 的 execCommand）
+        function copyAddress() {
+            const text = "320桃園市中壢區新明路（中壢觀光夜市 403B 攤）";
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = i18n[currentLang].copiedMsg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // 頁面載入完成後初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            setLanguage('zh');
+        });
+    </script>
+</body>
+</html>
